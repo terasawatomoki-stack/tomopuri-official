@@ -1,0 +1,16 @@
+/* ともプリ 共通の細かいアニメーション */
+@keyframes tp-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes tp-tada{0%{transform:scale(.85) rotate(-2deg);opacity:0}55%{transform:scale(1.04) rotate(1.5deg);opacity:1}100%{transform:none}}
+@keyframes tp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+h1{animation:tp-tada .9s .1s both}
+.tp-anim .panel,.tp-anim .item,.tp-anim .card{opacity:0}
+.tp-anim .tp-in{opacity:1;animation:tp-rise .55s ease backwards}
+.item,.card,.btn,.go,.topnav a,.th img{transition:transform .18s ease,box-shadow .18s ease}
+.item:hover,.card:hover{transform:translateY(-4px);box-shadow:0 8px 0 rgba(0,0,0,.14)}
+.btn:hover,.go:hover,.topnav a:hover{transform:translateY(-2px)}
+.btn:active,.go:active,.topnav a:active{transform:translateY(2px) scale(.98)}
+.th:hover img{transform:scale(1.03) rotate(-.6deg)}
+.card:hover img{animation:tp-float 1.2s ease-in-out infinite}
+.tag{animation:tp-float 3s ease-in-out infinite}
+.aud audio{transition:transform .2s}.aud:hover audio{transform:scale(1.01)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.tp-anim .panel,.tp-anim .item,.tp-anim .card{opacity:1}}
